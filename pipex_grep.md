@@ -3,29 +3,29 @@
 	- une pipe (|) connecte la sortie standard (stdout) de la commande gauche a l'entrée stanadrd (stdin) de la commande à doite .
 ## exemple ;
 		
-			- cat f1.txt (cat écrit sont rés sur stdout) par défaut branché sur le terminal .
+- cat f1.txt (cat écrit sont rés sur stdout) par défaut branché sur le terminal .
 			
-			- cat f1.txt | grep "toujours"
+	- cat f1.txt | grep "toujours"
 				
-				1. cat lit le fichier et l'écrit sur stdout (l' --> contenu)
-				2. le | redirige le stdout vers la pipe (pas ves le terminal)
-				3. grep lit sur son stdin et lauice est branché sur le bout du lecture du pipebg
-					- c est quoi le bout du lecture du pipex ?
+		1. cat lit le fichier et l'écrit sur stdout (l' --> contenu)
+		2. le | redirige le stdout vers la pipe (pas ves le terminal)
+		3. grep lit sur son stdin et lauice est branché sur le bout du lecture du pipebg
+			- c est quoi le bout du lecture du pipex ?
 						
-						- chaque processus à sont propre stdin (fd 0), stdout (fd 1) etc.
-						- un pipe n'a que deux extrémités (miskin) un  oÙ on ***écrit*** et l autre où l on ***lit***
+				- chaque processus à sont propre stdin (fd 0), stdout (fd 1) etc.
+				- un pipe n'a que deux extrémités (miskin) un  oÙ on ***écrit*** et l autre où l on ***lit***
 						
-						- ce qu il se passe au départ stdin de **grep**  pointe --> vers le clavier/terminal
+					- ce qu il se passe au départ stdin de **grep**  pointe --> vers le clavier/terminal
 							fd 0 (stdin grep) --> terminal
-						- puis ensuite le dup2(pipe_fd[0], STDIN_FILEND) fait par le shell *on vera pour dup2 plus tard*
+					- puis ensuite le dup2(pipe_fd[0], STDIN_FILEND) fait par le shell *on vera pour dup2 plus tard*
 							fd 0 (stdin de grep)  -->  pipe_fd[0]  ***bout de lecture du pipe***
-				4. grep filtre puis écrit sur son stdout --> terminal
+		4. grep filtre puis écrit sur son stdout --> terminal
 		
 ## ce qu est un pipe
 
-	- En Unix tout est accessible avec un file descriptor (fd)
-	- On **lit** et **écrit** dessus avec (read, write).
-	- ** Le pipe se manipule comme un fichier mais *** n est pas un fichier *** . **
+- En Unix tout est accessible avec un file descriptor (fd)
+- On **lit** et **écrit** dessus avec (read, write).
+- ** Le pipe se manipule comme un fichier mais *** n est pas un fichier *** . **
 
 	- le pipe est :
 		- pas stocké sur le disque
